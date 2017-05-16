@@ -20,7 +20,7 @@ Example, the LivingBeingMaker
 		@Override
 		public Dog makeInstance(Properties properties) {
 			Dog sparky = new Dog();
-			sparky.setName(properties.getProperty("sparky.name"));
+			sparky.setName("Sparky");
 			return sparky;
 		}
 	},
@@ -29,7 +29,7 @@ Example, the LivingBeingMaker
 		@Override
 		public Dog makeInstance(Properties properties) {
 			Dog pinky = new Dog();
-			pinky.setName(properties.getProperty("pinky.name"));
+			pinky.setName("Pinky");
 			return pinky;
 		}
 	},
