@@ -10,5 +10,7 @@ The idea behind this project comes from a real problem that I faced in one of my
 
 The idea is to use the static nature of enums to fire the injection of dependencies and provide a model that allow us to create Singleton and Prototype dependencies.
 
+The pattern for defining dependencies is:
 
+```Pattern:   NAME (isSingleton) { createInstance() { <object creation logic > } }```
 
