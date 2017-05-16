@@ -14,3 +14,23 @@ The pattern for defining dependencies is:
 
 ```Pattern:   NAME (isSingleton) { makeInstance() { <object creation logic > } }```
 
+Example, the LivingBeingMaker 
+```
+        SPARKY_DOG (true) {
+		@Override
+		public Dog makeInstance(Properties properties) {
+			Dog sparky = new Dog();
+			sparky.setName(properties.getProperty("sparky.name"));
+			return sparky;
+		}
+	},
+
+	PINKY_DOG (true) {
+		@Override
+		public Dog makeInstance(Properties properties) {
+			Dog pinky = new Dog();
+			pinky.setName(properties.getProperty("pinky.name"));
+			return pinky;
+		}
+	},
+```
