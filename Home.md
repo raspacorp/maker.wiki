@@ -34,3 +34,5 @@ Example, the LivingBeingMaker
 		}
 	},
 ```
+
+In the above code we see how two injection definitions are declared, both are instances of the class Dog and are singleton as determined by the "true" argument value.
