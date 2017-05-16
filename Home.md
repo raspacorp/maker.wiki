@@ -12,5 +12,5 @@ The idea is to use the static nature of enums to fire the injection of dependenc
 
 The pattern for defining dependencies is:
 
-```Pattern:   NAME (isSingleton) { createInstance() { <object creation logic > } }```
+```Pattern:   NAME (isSingleton) { makeInstance() { <object creation logic > } }```
 
