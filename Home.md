@@ -14,7 +14,7 @@ The pattern for defining dependencies is:
 
 ```Pattern:   NAME (isSingleton) { makeInstance() { <object creation logic > } }```
 
-Example, the LivingBeingMaker 
+Example, the LivingBeingMaker. Definition of the Maker context objects.
 ```
         SPARKY_DOG (true) {
 		@Override
