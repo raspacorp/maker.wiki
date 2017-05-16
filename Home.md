@@ -37,7 +37,7 @@ Example, the LivingBeingMaker
 
 In the above code we see how two injection definitions are declared, both are instances of the class Dog and are singleton as determined by the "true" argument value, the framework makes sure that the same instance is always returned.
 
-The framework is very flexible as you define the instance creation programmatically, you can wire objects within the maker context or outside of it, here is an example of a third instance that wires the previously defined instances.
+The framework is very flexible as you define the instance creation programmatically, you can wire objects within the maker context or outside of it, here is an example of a third object that wires the previously defined instances.
 ```
         SPARKY_FAMILY (true) {  // A wired object
 		@Override
@@ -48,4 +48,30 @@ The framework is very flexible as you define the instance creation programmatica
 			return dogFamily;
 		}
 	},
+```
+We can define Prototype objects, which means that every time the injection is performed it will return a new instance of the class. For that we need to pass a "false" as argument.
+
+```
+        SIAMESE (false)  { @Override public Cat makeInstance(Properties properties) { return new Cat(); } },
+	LABRADOR (false) { @Override public Dog makeInstance(Properties properties) { return new Dog(); } },
+```
+You may want to ask what is that Properties argument in the makeInstance method. It is used for passing configuration properties to the instance creation (singleton or prototype), but this properties cannot be defined when injecting the dependencies at runtime, they are statically resolved when initializing the Maker context. This is useful for passing environment based configuration. E.g. database url and credentials that could be different from dev, qa, prod environments and we want to set from a properties file or other source.
+```
+        DAISY (false) { 
+		@Override	
+		public Plant makeInstance(Properties properties) {	
+			Daisy daisy = new Daisy();
+			daisy.setKind(properties.getProperty("daisy_kind"));
+			return daisy;	
+		}
+	},
+	
+	CEIBA (false) { 
+		@Override 
+		public Plant makeInstance(Properties properties) { 
+			Ceiba ceiba = new Ceiba();
+			ceiba.setAge(new Integer(properties.getProperty("ceiba_age")));
+			return ceiba;	
+		}
+	};
 ```
