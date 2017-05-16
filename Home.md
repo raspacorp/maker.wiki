@@ -36,3 +36,16 @@ Example, the LivingBeingMaker
 ```
 
 In the above code we see how two injection definitions are declared, both are instances of the class Dog and are singleton as determined by the "true" argument value.
+
+The framework is very flexible as you define the instance creation programmatically, you can wire objects within the maker context or outside of it, here is an example of a third instance that wires the previously defined instances.
+```
+        SPARKY_FAMILY (true) {  // A wired object
+		@Override
+		public DogFamily makeInstance(Properties properties) {
+			DogFamily dogFamily = new DogFamily();
+			dogFamily.setParent1(LivingBeingMaker.<Dog>get(SPARKY_DOG));
+			dogFamily.setParent2(LivingBeingMaker.<Dog>get(PINKY_DOG));
+			return dogFamily;
+		}
+	},
+```
