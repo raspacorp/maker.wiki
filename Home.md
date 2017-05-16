@@ -1,3 +1,14 @@
 ![Maker](http://www.raspacorp.com/images/Maker.png) 
 # Welcome to the Maker wiki!
 ***
+
+The idea behind this project comes from a real problem that I faced in one of my previous jobs. The requirements were basically two.
+
+1. We could not use any framework that required runtime configuration, for example Spring or Guice. The architects of the project wanted something light that wouldn't require startup life-cycles that could make the system to fail during initialization and which are hard to test and debug for failures.
+
+2. The framework to be used should allow us to define dependencies to be injected, those definitions could come from libraries that would be distributed as jars, but with the ability to override those dependencies if needed by the application importing those libraries, in addition to that the dependencies could be overridden lets say by jar2 which uses jar1 as library but jar3 that uses jar1 as well could have its own redefinition of the dependency, a practical example is jdbc drivers and url definition, jar1 can have a definition of a datasource that is used inside its own code, but jar2 needs a different database or driver, the same for jar3. Without having to rewire their dependencies individually, we have a single pointer for datasource which is wired throughout the dependency context, but with different values that are overridden on demand.
+
+The idea is to use the static nature of enums to fire the injection of dependencies and provide a model that allow us to create Singleton and Prototype dependencies.
+
+
+
